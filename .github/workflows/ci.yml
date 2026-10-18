@@ -28,10 +28,7 @@ jobs:
       - name: Test
         run: |
           npx playwright install --with-deps --only-shell chromium
-          npm run start:${{ matrix.runtime }} &
-          SERVER_PID=$!
-          trap "kill $SERVER_PID" EXIT
-          npm run test:e2e
+          RUNTIME=${{ matrix.runtime }} npm run test:e2e
   notify:
     name: Notify
     needs: [build]
