@@ -15,9 +15,6 @@ export default defineConfig(
       '@stylistic': stylistic,
     },
     rules: {
-      '@stylistic/array-bracket-newline': ['error', 'consistent'],
-      '@stylistic/array-bracket-spacing': ['error', 'never'],
-      '@stylistic/array-element-newline': ['error', 'consistent'],
       '@stylistic/arrow-parens': ['error', 'as-needed'],
       '@stylistic/arrow-spacing': ['error', {
         after: true,
@@ -35,9 +32,7 @@ export default defineConfig(
       '@stylistic/computed-property-spacing': ['error', 'never'],
       '@stylistic/dot-location': ['error', 'property'],
       '@stylistic/eol-last': ['error', 'always'],
-      '@stylistic/function-call-argument-newline': ['error', 'consistent'],
       '@stylistic/function-call-spacing': ['error', 'never'],
-      '@stylistic/function-paren-newline': ['error', 'multiline'],
       '@stylistic/generator-star-spacing': ['error', {
         after: false,
         before: true,
@@ -104,6 +99,7 @@ export default defineConfig(
       '@stylistic/line-comment-position': 'off',
       '@stylistic/linebreak-style': ['error', 'unix'],
       '@stylistic/lines-around-comment': 'off',
+      '@stylistic/list-style': 'error',
       '@stylistic/max-len': 'off',
       '@stylistic/max-statements-per-line': ['warn', {
         max: 1,
@@ -138,14 +134,6 @@ export default defineConfig(
       '@stylistic/no-trailing-spaces': 'error',
       '@stylistic/no-whitespace-before-property': 'error',
       '@stylistic/nonblock-statement-body-position': ['error', 'beside'],
-      '@stylistic/object-curly-newline': ['error', {
-        consistent: true,
-        multiline: true,
-      }],
-      '@stylistic/object-curly-spacing': ['error', 'always'],
-      '@stylistic/object-property-newline': ['error', {
-        allowAllPropertiesOnSameLine: true,
-      }],
       '@stylistic/one-var-declaration-per-line': ['error', 'initializations'],
       '@stylistic/operator-linebreak': ['error', 'after', {
         overrides: {

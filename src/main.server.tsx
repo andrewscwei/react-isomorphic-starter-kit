@@ -32,6 +32,7 @@ export const render: RenderFunction = async (req, context, options) => {
           <StaticRouterProvider context={handlerContext} router={createStaticRouter(handler.dataRoutes, handlerContext)}/>
         </App>
       </MetaProvider>
-    ), options,
+    ),
+    options,
   )
 }
