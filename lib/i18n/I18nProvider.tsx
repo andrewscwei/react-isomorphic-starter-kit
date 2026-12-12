@@ -108,7 +108,7 @@ const I18nActionProvider = ({
       getLocalizedPath: createGetLocalizedPath(defaultLocale, config),
       getLocalizedString: createGetLocalizedString(locale, config),
     }
-  }, [config, requestedLocale, defaultLocale, localeChangeStrategy, supportedLocales, translations])
+  }, [config, defaultLocale, localeChangeStrategy, requestedLocale, supportedLocales, translations])
 
   const value = useMemo(() => ({
     dispatch,
@@ -136,7 +136,7 @@ const I18nPathProvider = ({
     localeChangeStrategy,
     supportedLocales,
     translations,
-  }), [defaultLocale, localeChangeStrategy, translations, supportedLocales])
+  }), [defaultLocale, localeChangeStrategy, supportedLocales, translations])
 
   const { hash, pathname, search } = router.useLocation()
   const url = `${pathname}${search}${hash}`
@@ -154,7 +154,7 @@ const I18nPathProvider = ({
       getLocalizedPath: createGetLocalizedPath(locale, config),
       getLocalizedString: createGetLocalizedString(locale, config),
     },
-  }), [locale, router, defaultLocale, localeChangeStrategy, translations, supportedLocales])
+  }), [config, defaultLocale, locale, localeChangeStrategy, router, supportedLocales, translations])
 
   return (
     <I18nContext.Provider value={value}>

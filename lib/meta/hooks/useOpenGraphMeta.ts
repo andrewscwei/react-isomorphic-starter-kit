@@ -1,4 +1,4 @@
-import { type DependencyList, useEffect } from 'react'
+import { useEffect } from 'react'
 
 import { type Metadata } from '../types/Metadata.js'
 import { updateElementAttributes } from '../utils/updateElementAttributes.js'
@@ -12,8 +12,10 @@ type Options = {
 
 export function useOpenGraphMeta(
   params: Params = {},
-  { auto = true, isEnabled = true }: Options = {},
-  deps: DependencyList = [],
+  {
+    auto = true,
+    isEnabled = true,
+  }: Options = {},
 ) {
   const description = isEnabled ? params.description : undefined
   const image = isEnabled ? params.image : undefined
@@ -29,7 +31,7 @@ export function useOpenGraphMeta(
   ], {
     autoCreate: auto,
     autoDestroy: auto,
-  }), [description, ...deps])
+  }), [auto, description])
 
   useEffect(() => updateElementAttributes('meta', [
     { key: true, name: 'property', value: 'og:image' },
@@ -37,7 +39,7 @@ export function useOpenGraphMeta(
   ], {
     autoCreate: auto,
     autoDestroy: auto,
-  }), [image, ...deps])
+  }), [auto, image])
 
   useEffect(() => updateElementAttributes('meta', [
     { key: true, name: 'property', value: 'og:image:alt' },
@@ -45,7 +47,7 @@ export function useOpenGraphMeta(
   ], {
     autoCreate: auto,
     autoDestroy: auto,
-  }), [imageAlt, ...deps])
+  }), [auto, imageAlt])
 
   useEffect(() => updateElementAttributes('meta', [
     { key: true, name: 'property', value: 'og:site_name' },
@@ -53,7 +55,7 @@ export function useOpenGraphMeta(
   ], {
     autoCreate: auto,
     autoDestroy: auto,
-  }), [siteName, ...deps])
+  }), [auto, siteName])
 
   useEffect(() => updateElementAttributes('meta', [
     { key: true, name: 'property', value: 'og:title' },
@@ -61,7 +63,7 @@ export function useOpenGraphMeta(
   ], {
     autoCreate: auto,
     autoDestroy: auto,
-  }), [title, ...deps])
+  }), [auto, title])
 
   useEffect(() => updateElementAttributes('meta', [
     { key: true, name: 'property', value: 'og:type' },
@@ -69,7 +71,7 @@ export function useOpenGraphMeta(
   ], {
     autoCreate: auto,
     autoDestroy: auto,
-  }), [type, ...deps])
+  }), [auto, type])
 
   useEffect(() => updateElementAttributes('meta', [
     { key: true, name: 'property', value: 'og:url' },
@@ -77,5 +79,5 @@ export function useOpenGraphMeta(
   ], {
     autoCreate: auto,
     autoDestroy: auto,
-  }), [url, ...deps])
+  }), [auto, url])
 }

@@ -1,4 +1,4 @@
-import { type DependencyList, use, useEffect } from 'react'
+import { use, useEffect } from 'react'
 
 import { useAppleMeta } from './hooks/useAppleMeta.js'
 import { useFavicon } from './hooks/useFavicon.js'
@@ -22,7 +22,12 @@ type Options = {
  * @param params See {@link Params}.
  * @param deps Additional dependencies.
  */
-export function useMeta(metadata: Metadata, { auto = true }: Options = {}, deps: DependencyList = []) {
+export function useMeta(
+  metadata: Metadata,
+  {
+    auto = true,
+  }: Options = {},
+) {
   const context = use(MetaContext)
   const resolved = resolve(metadata)
 
@@ -46,7 +51,7 @@ export function useMeta(metadata: Metadata, { auto = true }: Options = {}, deps:
         window.document.documentElement.removeAttribute('lang')
       }
     }
-  }, [resolved.locale, ...deps])
+  }, [resolved.locale])
 
   useEffect(() => {
     const prevTitle = window.document.title
@@ -56,27 +61,27 @@ export function useMeta(metadata: Metadata, { auto = true }: Options = {}, deps:
     return () => {
       window.document.title = prevTitle
     }
-  }, [resolved.title, ...deps])
+  }, [resolved.title])
 
   useEffect(() => updateElementAttributes('meta', [
     { key: true, name: 'name', value: 'description' },
     { name: 'content', value: resolved.description ?? '' },
-  ]), [resolved.description, ...deps])
+  ]), [resolved.description])
 
   useEffect(() => updateElementAttributes('meta', [
     { key: true, name: 'name', value: 'robots' },
     { name: 'content', value: resolved.noIndex ? 'noindex, nofollow' : undefined },
-  ]), [resolved.noIndex, ...deps])
+  ]), [resolved.noIndex])
 
   useEffect(() => updateElementAttributes('link', [
     { key: true, name: 'rel', value: 'canonical' },
     { name: 'href', value: resolved.canonicalURL },
-  ]), [resolved.canonicalURL, ...deps])
+  ]), [resolved.canonicalURL])
 
   useEffect(() => updateElementAttributes('meta', [
     { key: true, name: 'name', value: 'theme-color' },
     { name: 'content', value: resolved.themeColor },
-  ]), [resolved.themeColor, ...deps])
+  ]), [resolved.themeColor])
 
   useFavicon({
     dark: resolved.favicon?.dark,
@@ -86,19 +91,16 @@ export function useMeta(metadata: Metadata, { auto = true }: Options = {}, deps:
   useAppleMeta(
     { ...resolved.apple },
     { auto },
-    [...deps],
   )
 
   useOpenGraphMeta(
     { ...resolved.openGraph },
     { auto },
-    [...deps],
   )
 
   useTwitterMeta(
     { ...resolved.twitter },
     { auto },
-    [...deps],
   )
 }
 

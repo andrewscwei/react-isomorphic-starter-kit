@@ -1,4 +1,4 @@
-import { type DependencyList, useEffect } from 'react'
+import { useEffect } from 'react'
 
 import { type Metadata } from '../types/Metadata.js'
 import { updateElementAttributes } from '../utils/updateElementAttributes.js'
@@ -12,8 +12,10 @@ type Options = {
 
 export function useAppleMeta(
   params: Params = {},
-  { auto = true, isEnabled = true }: Options = {},
-  deps: DependencyList = [],
+  {
+    auto = true,
+    isEnabled = true,
+  }: Options = {},
 ) {
   const title = isEnabled ? params.title : undefined
   const statusBarStyle = isEnabled ? params.statusBarStyle ?? (auto ? 'default' : undefined) : undefined
@@ -28,7 +30,7 @@ export function useAppleMeta(
   ], {
     autoCreate: auto,
     autoDestroy: auto,
-  }), [webAppCapable, ...deps])
+  }), [auto, webAppCapable])
 
   useEffect(() => updateElementAttributes('meta', [
     { key: true, name: 'name', value: 'apple-mobile-web-app-status-bar-style' },
@@ -36,7 +38,7 @@ export function useAppleMeta(
   ], {
     autoCreate: auto,
     autoDestroy: auto,
-  }), [statusBarStyle, ...deps])
+  }), [auto, statusBarStyle])
 
   useEffect(() => updateElementAttributes('meta', [
     { key: true, name: 'name', value: 'apple-mobile-web-app-title' },
@@ -44,7 +46,7 @@ export function useAppleMeta(
   ], {
     autoCreate: auto,
     autoDestroy: auto,
-  }), [title, ...deps])
+  }), [auto, title])
 
   useEffect(() => updateElementAttributes('meta', [
     { key: true, name: 'name', value: 'apple-itunes-app' },
@@ -52,7 +54,7 @@ export function useAppleMeta(
   ], {
     autoCreate: auto,
     autoDestroy: auto,
-  }), [itunesApp, ...deps])
+  }), [auto, itunesApp])
 
   useEffect(() => updateElementAttributes('link', [
     { key: true, name: 'rel', value: 'apple-touch-icon' },
@@ -62,7 +64,7 @@ export function useAppleMeta(
   ], {
     autoCreate: auto,
     autoDestroy: auto,
-  }), [icon180, ...deps])
+  }), [auto, icon180])
 
   useEffect(() => updateElementAttributes('link', [
     { key: true, name: 'rel', value: 'apple-touch-icon' },
@@ -71,5 +73,5 @@ export function useAppleMeta(
   ], {
     autoCreate: auto,
     autoDestroy: auto,
-  }), [icon, ...deps])
+  }), [auto, icon])
 }

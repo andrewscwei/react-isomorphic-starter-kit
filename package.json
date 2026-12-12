@@ -56,6 +56,7 @@
     "dotenv": "^18.0.10",
     "eslint": "^10.17.0",
     "eslint-plugin-perfectionist": "^5.14.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "happy-dom": "^21.0.4",
     "html-minifier-terser": "^7.2.0",
     "http-server": "^14.1.1",

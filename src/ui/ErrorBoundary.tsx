@@ -1,4 +1,3 @@
-import { useMeta } from '@lib/meta'
 import { lazy, Suspense } from 'react'
 import { isRouteErrorResponse, useRouteError } from 'react-router'
 
@@ -18,14 +17,16 @@ export function ErrorBoundary() {
   const { body = 'No content', message = 'Unknown Error', status } = parseError(error)
 
   if (status === 404) {
-    return <Suspense><NotFound/></Suspense>
+    return (
+      <Suspense>
+        <NotFound/>
+      </Suspense>
+    )
   } else if (!DEBUG) {
-    return <ClientError/>
+    return (
+      <ClientError/>
+    )
   } else {
-    useMeta({
-      noIndex: true,
-    })
-
     return (
       <main>
         <code>{message}</code>

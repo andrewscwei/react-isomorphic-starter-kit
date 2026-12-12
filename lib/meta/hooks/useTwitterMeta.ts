@@ -1,4 +1,4 @@
-import { type DependencyList, useEffect } from 'react'
+import { useEffect } from 'react'
 
 import { type Metadata } from '../types/Metadata.js'
 import { updateElementAttributes } from '../utils/updateElementAttributes.js'
@@ -12,8 +12,10 @@ type Options = {
 
 export function useTwitterMeta(
   params: Params = {},
-  { auto = true, isEnabled = true }: Options = {},
-  deps: DependencyList = [],
+  {
+    auto = true,
+    isEnabled = true,
+  }: Options = {},
 ) {
   const card = isEnabled ? params.card ?? (auto ? 'summary_large_image' : undefined) : undefined
   const description = isEnabled ? params.description : undefined
@@ -26,7 +28,7 @@ export function useTwitterMeta(
   ], {
     autoCreate: auto,
     autoDestroy: auto,
-  }), [description, ...deps])
+  }), [auto, description])
 
   useEffect(() => updateElementAttributes('meta', [
     { key: true, name: 'name', value: 'twitter:image' },
@@ -34,7 +36,7 @@ export function useTwitterMeta(
   ], {
     autoCreate: auto,
     autoDestroy: auto,
-  }), [image, ...deps])
+  }), [auto, image])
 
   useEffect(() => updateElementAttributes('meta', [
     { key: true, name: 'name', value: 'twitter:title' },
@@ -42,7 +44,7 @@ export function useTwitterMeta(
   ], {
     autoCreate: auto,
     autoDestroy: auto,
-  }), [title, ...deps])
+  }), [auto, title])
 
   useEffect(() => updateElementAttributes('meta', [
     { key: true, name: 'name', value: 'twitter:card' },
@@ -50,5 +52,5 @@ export function useTwitterMeta(
   ], {
     autoCreate: auto,
     autoDestroy: auto,
-  }), [card, ...deps])
+  }), [auto, card])
 }

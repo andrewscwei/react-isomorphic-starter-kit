@@ -1,12 +1,14 @@
 import eslint from '@eslint/js'
 import stylistic from '@stylistic/eslint-plugin'
 import perfectionist from 'eslint-plugin-perfectionist'
+import reactHooks from 'eslint-plugin-react-hooks'
 import { defineConfig } from 'eslint/config'
 import tseslint from 'typescript-eslint'
 
 export default defineConfig(
   eslint.configs.recommended,
   tseslint.configs.recommended,
+  reactHooks.configs.flat.recommended,
   {
     ignores: ['**/build/**', '**/public/**', '**/.wrangler/**'],
   },
