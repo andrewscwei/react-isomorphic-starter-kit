@@ -1,0 +1,1 @@
+import{a as e,c as t,i as n,l as r,n as i,u as a}from"./CeA0FXMI.js";function o(){return{useLocation:r,useNavigate:a}}var s=e();function c(){let e=o();return(0,s.jsx)(n,{...i,routerAdapter:e,children:(0,s.jsx)(t,{})})}export{c as Component};
