@@ -26,5 +26,5 @@ export function useResetLocale() {
       default:
         navigate(getLocalizedURL(`${pathname}${search}${hash}`, state.defaultLocale, state))
     }
-  }, [hash, pathname, search, state, dispatch, navigate])
+  }, [dispatch, hash, navigate, pathname, search, state])
 }

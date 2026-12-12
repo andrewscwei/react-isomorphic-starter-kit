@@ -82,7 +82,7 @@ const I18nActionProvider = ({
     localeChangeStrategy,
     supportedLocales,
     translations,
-  }), [defaultLocale, localeChangeStrategy, translations, supportedLocales])
+  }), [defaultLocale, localeChangeStrategy, supportedLocales, translations])
 
   const [requestedLocale, dispatch] = useReducer(reducer, initialLocale)
   const [prevInitialLocale, setPrevInitialLocale] = useState(initialLocale)
